@@ -1,6 +1,7 @@
 import html
 import sqlite3
 from datetime import datetime
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 from src.config import DB_PATH
 from src.logger import get_logger
@@ -13,6 +14,7 @@ class DatabaseManager:
 
     def __init__(self, db_path: str = DB_PATH):
         self.db_path = db_path
+        Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(self.db_path)
         self.conn.row_factory = sqlite3.Row
         self.init_db()
