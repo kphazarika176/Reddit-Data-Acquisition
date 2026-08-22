@@ -88,22 +88,47 @@ class NLPEnricher:
 
         clean_text = html.unescape(str(text)).strip()
 
-        # 1. Extract proper noun entities (Capitalized words/phrases not at start of sentence)
-        entities = set(re.findall(r'\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})*\b', clean_text))
+        # Check if text is Title Case (where >50% of words start uppercase, typical of post titles)
+        all_words = re.findall(r'\b[a-zA-Z]{2,}\b', clean_text)
+        cap_words = [w for w in all_words if w[0].isupper()]
+        is_title_case = len(all_words) > 3 and (len(cap_words) / len(all_words)) > 0.5
+
+        # 1. Extract proper noun entities
+        # For Title Case text, avoid gluing multi-word phrases to prevent matching entire sentences.
+        if is_title_case:
+            entities = set(re.findall(r'\b[A-Z][a-z]{2,}\b', clean_text))
+        else:
+            # For normal text, cap phrase length to max 2 words (e.g., "White House", "New York")
+            entities = set(re.findall(r'\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){0,1}\b', clean_text))
+
         filtered_entities = {
             e for e in entities
             if e.lower() not in ENGLISH_STOPWORDS and len(e) > 2
         }
 
-        # 2. Tokenize and filter frequency-based keywords
+        # 2. Tokenize and filter frequency-based keywords on lowercased text
         words = re.findall(r'\b[a-zA-Z]{3,}\b', clean_text.lower())
         meaningful_words = [w for w in words if w not in ENGLISH_STOPWORDS]
 
         counts = Counter(meaningful_words)
         top_words = [w for w, _ in counts.most_common(max_keywords)]
 
-        # Combine entities and top keywords
-        combined = list(filtered_entities)[:4] + [w for w in top_words if w not in [e.lower() for e in filtered_entities]]
+        # Combine entities and top keywords, normalizing to lower case to eliminate duplicate counts (e.g. "Just" vs "just")
+        seen = set()
+        combined = []
+
+        for e in filtered_entities:
+            e_norm = e.lower()
+            if e_norm not in seen:
+                seen.add(e_norm)
+                combined.append(e_norm)
+
+        for w in top_words:
+            w_norm = w.lower()
+            if w_norm not in seen:
+                seen.add(w_norm)
+                combined.append(w_norm)
+
         return ", ".join(combined[:max_keywords])
 
     def analyze_document(self, text: str) -> Dict[str, Any]:

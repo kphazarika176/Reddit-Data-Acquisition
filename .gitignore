@@ -1,12 +1,15 @@
 # Python bytecode & cache
-__pycache__/
-*.py[cod]
 *$py.class
 
 __pycache__/
 *.py[cod]
 
 *.xlsx
+
+# Generated visualizations
+*.png
+
+*.json
 
 # C extensions
 *.so

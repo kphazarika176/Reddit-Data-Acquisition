@@ -7,7 +7,20 @@ from typing import List, Dict, Any, Optional
 from datetime import datetime, timezone
 from src.logger import get_logger
 
-# Force IPv4 socket resolution to prevent Windows IPv6 DNS getaddrinfo timeouts [Errno 11002/11001]
+# Force IPv4 socket resolution and fallback to known Apify API IPs if local DNS fails
+_original_getaddrinfo = socket.getaddrinfo
+
+def _custom_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    if host == "api.apify.com":
+        try:
+            return _original_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+        except socket.gaierror:
+            # Fallback to Apify API edge IP if local DNS fails
+            return _original_getaddrinfo("52.20.175.193", port, socket.AF_INET, type, proto, flags)
+    return _original_getaddrinfo(host, port, family, type, proto, flags)
+
+socket.getaddrinfo = _custom_getaddrinfo
+
 def _allowed_gai_family():
     return socket.AF_INET
 
