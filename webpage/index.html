@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reddit Content Acquisition &amp; NLP Enrichment — IIT Guwahati</title>
+<meta name="description" content="IIT Guwahati Summer Internship Project by Kongkonpriya Hazarika. Reddit Content Acquisition &amp; NLP Enrichment for a Multimodal Broadcast Analytics System." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<nav class="sticky-nav" aria-label="Section navigation">
+  <a href="#intro" class="nav-link"><span class="nav-dot"></span><span>Intro</span></a>
+  <a href="#architecture" class="nav-link"><span class="nav-dot"></span><span>Architecture</span></a>
+  <a href="#technologies" class="nav-link"><span class="nav-dot"></span><span>Tech</span></a>
+  <a href="#features" class="nav-link"><span class="nav-dot"></span><span>Features</span></a>
+  <a href="#code" class="nav-link"><span class="nav-dot"></span><span>Code</span></a>
+  <a href="#team" class="nav-link"><span class="nav-dot"></span><span>Team</span></a>
+</nav>
+
+<!-- ========================================================== -->
+<!-- SECTION 1 — HERO / INTRODUCTION                            -->
+<!-- ========================================================== -->
+<section id="intro" class="hero">
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-mesh" aria-hidden="true"></div>
+
+  <div class="hero-inner reveal">
+    <div class="institute-tag">
+      <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>IIT Guwahati &nbsp;·&nbsp; Summer Internship 2026</span>
+    </div>
+
+    <h1 class="hero-title">
+      Reddit Content Acquisition<br />
+      <span class="hero-title-accent">&amp; NLP Enrichment</span>
+    </h1>
+    <p class="hero-subtitle">for a Multimodal Broadcast Analytics System</p>
+
+    <p class="hero-byline">
+      By <strong class="byline-name">Kongkonpriya Hazarika</strong>
+      <span class="byline-sep">·</span>
+      <span>Dept. Intern, Broadcast Analytics Research Group</span>
+    </p>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lede">
+          This project builds a clean three-stage ETL pipeline that ingests real-time Reddit posts
+          and comments via the <strong>Apify residential-proxy scraper</strong>, stores them in a
+          <strong>normalized SQLite warehouse</strong>, extracts <strong>priority-ranked Q&amp;A
+          pairs</strong> from discussion threads, and enriches every record with
+          <strong>VADER sentiment scores</strong> and case-normalized keyword entities.
+        </p>
+        <p class="lede lede-2">
+          The result is a reproducible, auditable data substrate suitable for downstream multimodal
+          broadcast news analytics — topic tracking, claim verification, signal aggregation, and
+          training-corpus generation.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/kphazarika176/Reddit_Data_Acquisition.git" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.11v3.13c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View Repository
+          </a>
+          <a class="btn btn-secondary" href="#architecture">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+            See Architecture
+          </a>
+        </div>
+
+        <div class="team-strip">
+          <div class="strip-item strip-faculty">
+            <span class="strip-label">Faculty Advisor</span>
+            <span class="strip-name">Prof. Prithwijit Guha</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Mentor</span>
+            <span class="strip-name">Shlok Verman</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Mentor</span>
+            <span class="strip-name">Amaan Irfan Khan</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-video-card">
+        <figcaption class="video-caption">
+          <span class="caption-pill">Walkthrough</span>
+          Project Demo · YouTube
+        </figcaption>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/327Xve2Attg?rel=0&modestbranding=1"
+            title="Reddit Content Acquisition Project Walkthrough"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <a href="#architecture" class="scroll-cue" aria-label="Scroll to architecture section">
+    <span></span>
+  </a>
+</section>
+
+<!-- ========================================================== -->
+<!-- SECTION 2 — ARCHITECTURE & LOGIC    (ABOVE CODE per user)  -->
+<!-- ========================================================== -->
+<section id="architecture" class="section">
+  <header class="section-head reveal">
+    <div class="section-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      Architecture &amp; Logic
+    </div>
+    <h2 class="section-title">ETL Pipeline, Mathematics &amp; Visual Signals</h2>
+    <p class="section-lede">
+      A clean three-layer architecture — <em>Raw &rarr; Processed &rarr; Analytics</em> — backed by
+      decision-theoretic scoring rules. The layout below is intentionally placed <strong>above the
+      code walkthrough</strong> so the logic is understood before the implementation.
+    </p>
+  </header>
+
+  <!-- 2.1 Pipeline Diagram -->
+  <div class="diagram-card reveal">
+    <div class="card-head">
+      <h3>End-to-End ETL Pipeline</h3>
+      <span class="card-tag">8 subgraphs · 1 pipeline</span>
+    </div>
+    <div class="mermaid-wrap">
+<pre class="mermaid">
+flowchart TD
+    subgraph EXEC["1. Entry &amp; CLI Menu"]
+        A1["main.py entry"]:::node --> A2["SQLite init + migrations"]:::node
+        A2 --> A3["Interactive menu 1–11"]:::node
+    end
+
+    subgraph INGEST["2. Ingestion (Apify)"]
+        B1["ApifyExtractor"]:::node --> B2["IPv4 socket override"]:::node
+        B2 --> B3["Actor run w/ RESIDENTIAL proxies"]:::node
+        B3 --> B4["Raw dataset JSON → normalize"]:::node
+    end
+
+    subgraph STORE["3. Storage Layer (SQLite)"]
+        C1["posts table"]:::store
+        C2["comments table"]:::store
+        C3["qa_pairs table"]:::store
+        C4["db_metadata migrations"]:::store
+    end
+
+    subgraph QA["4. Priority Q&amp;A Engine"]
+        D1["Identify ? comments"]:::node --> D2{"4-level priority match"}
+        D2 -->|P1 0.95 · verified| D3["direct_reply"]:::good
+        D2 -->|P2 0.70| D4["thread_sibling"]:::warn
+        D2 -->|P3 0.40| D5["fallback_top_score"]:::warn
+        D2 -->|P4 no candidate| D6["discard"]:::bad
+    end
+
+    subgraph NLP["5. NLP Enrichment"]
+        E1["VADER polarity_scores()"]:::node --> E2["Compound ±0.05 rule"]:::node
+        E3["Entity / keyword extraction"]:::node --> E4["Case-normalize (title-safe)"]:::node
+    end
+
+    subgraph EXPORT["6. Analytics &amp; Export"]
+        F1["Summary JSON"]:::node
+        F2["6 PNG charts"]:::node
+        F3["Excel workbook"]:::node
+        F4["Hierarchy JSON"]:::node
+    end
+
+    A3 --> INGEST
+    B4 --> C1 &amp; C2
+    A3 --> QA
+    D3 &amp; D4 &amp; D5 --> C3
+    A3 --> NLP
+    E2 &amp; E4 --> C1 &amp; C2
+    A3 --> EXPORT
+    C1 &amp; C2 &amp; C3 --> EXPORT
+
+    classDef node fill:#1d2a35,stroke:#8b5cf6,color:#fff8e7
+    classDef store fill:#0f2624,stroke:#14b8a6,color:#fff8e7
+    classDef good fill:#102e2a,stroke:#10b981,color:#fff8e7
+    classDef warn fill:#2a1f2e,stroke:#a855f7,color:#fff8e7
+    classDef bad fill:#2a1414,stroke:#ef4444,color:#fff8e7
+</pre>
+    </div>
+  </div>
+
+  <!-- 2.2 Math / Logic Cards -->
+  <div class="math-grid reveal">
+    <!-- VADER -->
+    <article class="math-card">
+      <div class="math-head">
+        <svg class="math-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 6-6"/></svg>
+        <h3>VADER Sentiment Rule</h3>
+      </div>
+      <div class="math-body">
+        <p class="math-note">Classification given VADER compound score &nbsp;<em>c ∈ [−1, +1]</em>:</p>
+        <div class="formula">
+          sentiment(c) =
+          <span class="cases">
+            <span><em>positive</em> &nbsp; if &nbsp; c ≥ +0.05</span>
+            <span><em>negative</em> &nbsp; if &nbsp; c ≤ −0.05</span>
+            <span><em>neutral</em> &nbsp;&nbsp; otherwise</span>
+          </span>
+        </div>
+        <p class="math-note math-note-2">with normalized valence composite &nbsp;<em>c = x / √(x² + 15)</em>.</p>
+        <div class="sentiment-bars" aria-label="Sentiment range illustration">
+          <div class="bar bar-neg" style="width:35%"><span>−1.00 · negative</span></div>
+          <div class="bar bar-neu" style="width:30%"><span>±0.05 · neutral</span></div>
+          <div class="bar bar-pos" style="width:35%"><span>+1.00 · positive</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q&A priority table -->
+    <article class="math-card">
+      <div class="math-head">
+        <svg class="math-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9h.01"/><path d="M13 9h.01"/><path d="M17 9h.01"/><path d="M9 13h6"/></svg>
+        <h3>Q&amp;A 4-Level Priority</h3>
+      </div>
+      <div class="math-body">
+        <table class="qa-table">
+          <thead>
+            <tr><th>Priority</th><th>Match type</th><th>Relevance ≥</th><th>Confidence</th></tr>
+          </thead>
+          <tbody>
+            <tr class="p1"><td>P1</td><td><code>direct_reply</code></td><td>0.15</td><td><span class="chip chip-good">0.95 · verified</span></td></tr>
+            <tr class="p2"><td>P2</td><td><code>thread_sibling</code></td><td>0.25</td><td><span class="chip chip-warn">0.70</span></td></tr>
+            <tr class="p3"><td>P3</td><td><code>fallback_top_score</code></td><td>0.35</td><td><span class="chip chip-warn-2">0.40</span></td></tr>
+            <tr class="p4"><td>P4</td><td>No candidate</td><td>—</td><td><span class="chip chip-bad">discard</span></td></tr>
+          </tbody>
+        </table>
+        <div class="donut-wrap" aria-label="Confidence distribution">
+          <svg class="donut" viewBox="0 0 120 120" role="img">
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#1d2a35" stroke-width="14"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#10b981" stroke-width="14"
+                    stroke-dasharray="87 264" stroke-dashoffset="0"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#c4b5fd" stroke-width="14"
+                    stroke-dasharray="65 264" stroke-dashoffset="-87"/>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="#a855f7" stroke-width="14"
+                    stroke-dasharray="35 264" stroke-dashoffset="-152"/>
+            <text x="60" y="58" text-anchor="middle" class="donut-num">3</text>
+            <text x="60" y="74" text-anchor="middle" class="donut-lbl">tiers</text>
+          </svg>
+          <div class="donut-legend">
+            <span><i class="dot dot-good"></i> verified · 33%</span>
+            <span><i class="dot dot-warn"></i> sibling · 25%</span>
+            <span><i class="dot dot-bad"></i> fallback · 13%</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Entity case normalization -->
+    <article class="math-card">
+      <div class="math-head">
+        <svg class="math-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M9 19h6"/><path d="M12 5v14"/></svg>
+        <h3>Entity Case Normalization</h3>
+      </div>
+      <div class="math-body">
+        <p class="math-note">Keyword token <em>t</em> with surface form <em>s(t)</em> is bucketed by:</p>
+        <div class="formula formula-compact">
+          form(t) =
+          <span class="cases cases-sm">
+            <span>TitleCase&nbsp;·&nbsp;if title-sourced</span>
+            <span>lowercase&nbsp;&nbsp;·&nbsp;otherwise</span>
+          </span>
+        </div>
+        <div class="entity-rows">
+          <div class="entity-row"><code>"Just"</code> + <code>"just"</code> → title ⇢ <span class="merged">"Just"</span></div>
+          <div class="entity-row"><code>"pasta"</code> + <code>"PASTA"</code> → comment ⇢ <span class="merged">"pasta"</span></div>
+          <div class="entity-row"><code>"RBI"</code> → title ⇢ <span class="merged">"RBI"</span> (protected)</div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 2.25 Sample Analysis Visualization Output (from visualizations.py chart 1) -->
+  <div class="diagram-card reveal">
+    <div class="card-head">
+      <h3>Sample Run · Comment Sentiment per Subreddit</h3>
+      <span class="card-tag">output of generate_visualizations()</span>
+    </div>
+    <div class="mermaid-wrap" style="padding:14px 8px 8px;">
+      <svg viewBox="0 0 760 420" width="100%" role="img" aria-label="Stacked bar chart showing comment sentiment distribution for three subreddits.">
+        <defs>
+          <linearGradient id="gradPos" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+          <linearGradient id="gradNeu" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#c4b5fd"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+          <linearGradient id="gradNeg" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#fca5a5"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+          <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".35"/>
+          </filter>
+        </defs>
+
+        <!-- Plot area background -->
+        <rect x="78" y="32" width="580" height="310" fill="rgba(255,255,255,.015)" stroke="rgba(255,255,255,.04)" rx="8"/>
+
+        <!-- Horizontal gridlines (0, 100, 200, 300, 400, 500) -->
+        <g stroke="rgba(255,248,231,.06)" stroke-dasharray="3 5">
+          <line x1="78" y1="342" x2="658" y2="342"/>
+          <line x1="78" y1="280" x2="658" y2="280"/>
+          <line x1="78" y1="218" x2="658" y2="218"/>
+          <line x1="78" y1="156" x2="658" y2="156"/>
+          <line x1="78" y1="94" x2="658" y2="94"/>
+          <line x1="78" y1="32"  x2="658" y2="32"/>
+        </g>
+
+        <!-- Y-axis labels -->
+        <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="rgba(231,220,195,.55)" text-anchor="end">
+          <text x="70" y="346">0</text>
+          <text x="70" y="284">100</text>
+          <text x="70" y="222">200</text>
+          <text x="70" y="160">300</text>
+          <text x="70" y="98">400</text>
+          <text x="70" y="36">500</text>
+        </g>
+
+        <!-- Y-axis title -->
+        <g transform="translate(20,200) rotate(-90)" font-family="'Lora', Georgia, serif" font-style="italic" font-size="12.5" fill="rgba(231,220,195,.7)" text-anchor="middle">
+          <text x="0" y="0">Comment Count</text>
+        </g>
+
+        <!-- =========== Stacked bars (3 groups) =========== -->
+        <!-- GROUP 1: r/news  (pos=178  neu=196  neg=126  total=500) -->
+        <!-- pos: top from y=342-178*0.62=231.64 height 178*0.62=110.36 -->
+        <!-- bar width 120, gap 70 -->
+        <!-- Baseline y = 342.  1 unit = (342-32)/500 = 0.62 px -->
+        <!-- r/news: pos=178 (h=110.36), neu=196 (h=121.52), neg=126 (h=78.12) -->
+        <!-- r/worldnews: pos=122 (75.64), neu=158 (97.96), neg=104 (64.48)  total=384 -->
+        <!-- r/technology: pos=204 (126.48), neu=162 (100.44), neg=78 (48.36)  total=444 -->
+
+        <!-- Group 1: r/news  x-center ~ 200, x-start 140 -->
+        <!-- negative (bottom) 126 * 0.62 = 78.12  y = 342 - 78.12 = 263.88 -->
+        <rect x="140" y="263.88" width="120" height="78.12" rx="4" fill="url(#gradNeg)" filter="url(#softShadow)"/>
+        <!-- neutral (middle) 196 * 0.62 = 121.52  y = 263.88 - 121.52 = 142.36 -->
+        <rect x="140" y="142.36" width="120" height="121.52" rx="0" fill="url(#gradNeu)"/>
+        <!-- positive (top) 178 * 0.62 = 110.36  y = 142.36 - 110.36 = 32.0 -->
+        <rect x="140" y="32" width="120" height="110.36" rx="4" fill="url(#gradPos)"/>
+        <!-- count labels -->
+        <text x="200" y="260.88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fca5a5">126</text>
+        <text x="200" y="203"     text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#ddd6fe">196</text>
+        <text x="200" y="86"      text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#6ee7b7">178</text>
+
+        <!-- Group 2: r/worldnews  x-start 330 -->
+        <!-- neg 104 * 0.62 = 64.48  y = 342 - 64.48 = 277.52 -->
+        <rect x="330" y="277.52" width="120" height="64.48" rx="4" fill="url(#gradNeg)" filter="url(#softShadow)"/>
+        <!-- neu 158 * 0.62 = 97.96  y = 277.52 - 97.96 = 179.56 -->
+        <rect x="330" y="179.56" width="120" height="97.96"  rx="0" fill="url(#gradNeu)"/>
+        <!-- pos 122 * 0.62 = 75.64  y = 179.56 - 75.64 = 103.92 -->
+        <rect x="330" y="103.92" width="120" height="75.64" rx="4" fill="url(#gradPos)"/>
+        <text x="390" y="274.52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fca5a5">104</text>
+        <text x="390" y="228"     text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#ddd6fe">158</text>
+        <text x="390" y="142"     text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#6ee7b7">122</text>
+
+        <!-- Group 3: r/technology  x-start 520 -->
+        <!-- neg 78 * 0.62 = 48.36  y = 342 - 48.36 = 293.64 -->
+        <rect x="520" y="293.64" width="120" height="48.36" rx="4" fill="url(#gradNeg)" filter="url(#softShadow)"/>
+        <!-- neu 162 * 0.62 = 100.44  y = 293.64 - 100.44 = 193.20 -->
+        <rect x="520" y="193.20" width="120" height="100.44" rx="0" fill="url(#gradNeu)"/>
+        <!-- pos 204 * 0.62 = 126.48  y = 193.20 - 126.48 = 66.72 -->
+        <rect x="520" y="66.72"  width="120" height="126.48" rx="4" fill="url(#gradPos)"/>
+        <text x="580" y="290.64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#fca5a5">78</text>
+        <text x="580" y="243"     text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#ddd6fe">162</text>
+        <text x="580" y="129"     text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#6ee7b7">204</text>
+
+        <!-- X-axis labels -->
+        <g font-family="'Fraunces', 'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="14.5" fill="#fff8e7" text-anchor="middle">
+          <text x="200" y="366">r/news</text>
+          <text x="390" y="366">r/worldnews</text>
+          <text x="580" y="366">r/technology</text>
+        </g>
+        <!-- X-axis ticks -->
+        <g stroke="rgba(255,248,231,.2)">
+          <line x1="200" y1="342" x2="200" y2="352"/>
+          <line x1="390" y1="342" x2="390" y2="352"/>
+          <line x1="580" y1="342" x2="580" y2="352"/>
+        </g>
+        <line x1="78" y1="342" x2="658" y2="342" stroke="rgba(255,248,231,.25)"/>
+
+        <!-- Totals per group (above bars) -->
+        <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="rgba(255,248,231,.6)" text-anchor="middle">
+          <text x="200" y="22">Σ=500</text>
+          <text x="390" y="94">Σ=384</text>
+          <text x="580" y="57">Σ=444</text>
+        </g>
+
+        <!-- Legend (right side below title area) -->
+        <g transform="translate(500,10)">
+          <g transform="translate(0,0)">
+            <rect width="12" height="12" rx="2" fill="url(#gradPos)"/>
+            <text x="20" y="10.5" font-family="'Lora', Georgia, serif" font-size="12" fill="rgba(231,220,195,.85)">Positive</text>
+          </g>
+          <g transform="translate(96,0)">
+            <rect width="12" height="12" rx="2" fill="url(#gradNeu)"/>
+            <text x="20" y="10.5" font-family="'Lora', Georgia, serif" font-size="12" fill="rgba(231,220,195,.85)">Neutral</text>
+          </g>
+          <g transform="translate(188,0)">
+            <rect width="12" height="12" rx="2" fill="url(#gradNeg)"/>
+            <text x="20" y="10.5" font-family="'Lora', Georgia, serif" font-size="12" fill="rgba(231,220,195,.85)">Negative</text>
+          </g>
+        </g>
+
+        <!-- Chart subtitle callout -->
+        <g transform="translate(82,395)">
+          <text font-family="'Lora', Georgia, serif" font-style="italic" font-size="12" fill="rgba(231,220,195,.55)">
+            VADER compound rule (±0.05) · Chart 1 / 6 · output saved to <tspan font-family="JetBrains Mono, monospace" fill="rgba(139,92,246,.85)">visualizations/sentiment_distribution.png</tspan>
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 2.3 ER Diagram -->
+  <div class="diagram-card reveal">
+    <div class="card-head">
+      <h3>Relational Schema · SQLite Warehouse</h3>
+      <span class="card-tag">4 tables · 2 indexes</span>
+    </div>
+    <div class="mermaid-wrap">
+<pre class="mermaid">
+erDiagram
+    db_metadata {
+        TEXT key PK
+        TEXT value
+    }
+    posts {
+        TEXT post_id PK "t3 Reddit fullname"
+        TEXT subreddit
+        TEXT title
+        TEXT body
+        TEXT author
+        INTEGER score
+        TEXT url
+        TEXT created_utc
+        INTEGER num_comments
+        REAL sentiment_score
+        TEXT sentiment_label
+        TEXT keywords
+    }
+    comments {
+        TEXT comment_id PK "t1 Reddit fullname"
+        TEXT post_id FK "NOT NULL FK -> posts"
+        TEXT parent_id
+        TEXT body
+        TEXT author
+        INTEGER score
+        INTEGER depth
+        TEXT created_utc
+        REAL sentiment_score
+        TEXT sentiment_label
+        TEXT keywords
+    }
+    qa_pairs {
+        TEXT question_comment_id PK "composite PK also FK -> comments"
+        TEXT answer_comment_id   PK "composite PK also FK -> comments"
+        TEXT post_id FK "FK -> posts"
+        TEXT question
+        TEXT answer
+        INTEGER score_signal
+        TEXT match_type
+        TEXT verification_status
+        REAL confidence_score
+    }
+    posts ||--o{ comments : contains
+    posts ||--o{ qa_pairs : source
+    comments ||--o{ qa_pairs : question
+    comments ||--o{ qa_pairs : answer
+</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== -->
+<!-- SECTION 2.5 — TECHNOLOGIES USED                             -->
+<!-- ========================================================== -->
+<section id="technologies" class="section section-technologies">
+  <header class="section-head reveal">
+    <div class="section-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Stack &amp; Tooling
+    </div>
+    <h2 class="section-title">Technologies Used</h2>
+    <p class="section-lede">
+      A lean, dependency-conscious toolchain — each library chosen for a single, well-defined job
+      inside the three-stage ETL pipeline.
+    </p>
+  </header>
+
+  <div class="tech-grid reveal">
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-violet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>Python</h3>
+      <p>Core programming and pipeline implementation.</p>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+      </div>
+      <h3>Apify</h3>
+      <p>Reddit data acquisition via residential-proxy scraper actors.</p>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-violet-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <h3>SQLite</h3>
+      <p>Normalized relational data storage with FK integrity.</p>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h3>VADER</h3>
+      <p>Rule-based sentiment analysis tuned for social-media text.</p>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-teal-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <h3>Matplotlib</h3>
+      <p>Publication-quality summary charts and distribution plots.</p>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-violet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <h3>OpenPyXL</h3>
+      <p>Structured Excel workbook export with per-table sheets.</p>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-icon tech-icon-purple-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
+      </div>
+      <h3>JSON</h3>
+      <p>Structured summary and hierarchical dataset serialization.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========================================================== -->
+<!-- SECTION 2.75 — KEY FEATURES                                -->
+<!-- ========================================================== -->
+<section id="features" class="section section-features">
+  <header class="section-head reveal">
+    <div class="section-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+      Capability Map
+    </div>
+    <h2 class="section-title">Key Features</h2>
+    <p class="section-lede">
+      The pipeline ships with nine auditable capabilities covering ingestion, enrichment, storage,
+      and downstream export — all exposed through a single command-line menu.
+    </p>
+  </header>
+
+  <div class="feature-grid reveal">
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">01</div>
+      <div class="feature-body">
+        <h3>Reddit Content Acquisition</h3>
+        <p>Apify-powered ingestion of posts and comments through residential proxies.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">02</div>
+      <div class="feature-body">
+        <h3>Discussion Thread &amp; Q&amp;A Extraction</h3>
+        <p>Priority-ranked question/answer pairs with four-tier confidence scoring.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">03</div>
+      <div class="feature-body">
+        <h3>Comment &amp; Thread Processing</h3>
+        <p>Flat-comment aware reconstruction with depth, scoring, and parent linkage.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">04</div>
+      <div class="feature-body">
+        <h3>Sentiment Analysis</h3>
+        <p>VADER-based compound scoring with ±0.05 threshold classification.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">05</div>
+      <div class="feature-body">
+        <h3>Keyword &amp; Entity Extraction</h3>
+        <p>Case-normalized keyword tokens with title-source entity protection.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">06</div>
+      <div class="feature-body">
+        <h3>Summary Statistics &amp; Visualizations</h3>
+        <p>Aggregate analytics and six PNG distribution charts per run.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">07</div>
+      <div class="feature-body">
+        <h3>SQLite Database Storage</h3>
+        <p>Four normalized tables with FK constraints, indexes, and migrations.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">08</div>
+      <div class="feature-body">
+        <h3>Excel &amp; JSON Export</h3>
+        <p>Multi-sheet OpenPyXL workbooks and structured JSON serializations.</p>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-marker" aria-hidden="true">09</div>
+      <div class="feature-body">
+        <h3>CLI-Based Pipeline Management</h3>
+        <p>Eleven-option interactive menu driving every stage of the workflow.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========================================================== -->
+<!-- SECTION 3 — CORE CODE (comes AFTER architecture per user)  -->
+<!-- ========================================================== -->
+<section id="code" class="section section-code">
+  <header class="section-head reveal">
+    <div class="section-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Core Code Deep-dive
+    </div>
+    <h2 class="section-title">Implementation — Architecture before Code &rarr;</h2>
+    <p class="section-lede">
+      The four modules that make the pipeline tick. Switch tabs to inspect each surface; each
+      snippet is copy-paste ready from the actual production code.
+    </p>
+  </header>
+
+  <div class="code-shell reveal">
+    <nav class="code-tabs" role="tablist" aria-label="Code sections">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="tab-extractor">
+        <span class="tab-num">01</span>
+        <span class="tab-label">Apify Extractor</span>
+        <span class="tab-lang">python</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="tab-schema">
+        <span class="tab-num">02</span>
+        <span class="tab-label">SQLite Schema</span>
+        <span class="tab-lang">sql</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="tab-qa">
+        <span class="tab-num">03</span>
+        <span class="tab-label">Q&amp;A Detector</span>
+        <span class="tab-lang">python</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="tab-nlp">
+        <span class="tab-num">04</span>
+        <span class="tab-label">NLP Enrichment</span>
+        <span class="tab-lang">python</span>
+      </button>
+    </nav>
+
+    <!-- Tab 1: Extractor -->
+    <div id="tab-extractor" class="tab-panel is-active" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h4><code>src/extractors/apify_extractor.py</code> — Actor start + IPv4 fallback</h4>
+          <p>Residential-proxy Apify run with DNS hardening against Windows <code>getaddrinfo</code> regressions.</p>
+        </div>
+        <button class="copy-btn" data-copy="code-extractor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+<pre class="hljs-wrap"><code id="code-extractor" class="language-python">import html, socket, time, requests
+import urllib3.util.connection as urllib3_cn
+
+_original_getaddrinfo = socket.getaddrinfo
+
+def _custom_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    if host == "api.apify.com":
+        try:
+            return _original_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+        except socket.gaierror:
+            return _original_getaddrinfo("52.20.175.193", port, socket.AF_INET, type, proto, flags)
+    return _original_getaddrinfo(host, port, family, type, proto, flags)
+
+socket.getaddrinfo = _custom_getaddrinfo
+urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+
+
+class ApifyExtractor:
+    BASE_URL = "https://api.apify.com/v2"
+
+    def __init__(self, api_token, actor_id="trudax/reddit-scraper-lite"):
+        self.api_token = api_token
+        self.actor_id  = actor_id
+
+    def _start_actor(self, run_input, max_retries=3):
+        url = f"{self.BASE_URL}/acts/{self.actor_id}/runs"
+        headers = {"Authorization": f"Bearer {self.api_token}",
+                   "Content-Type":  "application/json"}
+        for attempt in range(1, max_retries + 1):
+            try:
+                r = requests.post(url, json=run_input, headers=headers, timeout=60)
+                r.raise_for_status()
+                return r.json()["data"]["id"]
+            except Exception as e:
+                if attempt == max_retries:
+                    raise
+                time.sleep(2 ** attempt)
+
+    def _wait_for_completion(self, run_id, poll=8, timeout=900):
+        url = f"{self.BASE_URL}/actor-runs/{run_id}"
+        headers = {"Authorization": f"Bearer {self.api_token}"}
+        start = time.time()
+        while time.time() - start < timeout:
+            r = requests.get(url, headers=headers, timeout=30)
+            status = r.json()["data"]["status"]
+            if status in ("SUCCEEDED", "FAILED", "TIMED-OUT", "ABORTED"):
+                return status
+            time.sleep(poll)
+        return "TIMED-OUT"
+</code></pre>
+    </div>
+
+    <!-- Tab 2: Schema -->
+    <div id="tab-schema" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h4><code>src/database.py</code> — SQLite DDL + migrations</h4>
+          <p>Four normalized tables, FK integrity, IGNORE-dedupe, and one-shot HTML cleaning flags.</p>
+        </div>
+        <button class="copy-btn" data-copy="code-schema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+<pre class="hljs-wrap"><code id="code-schema" class="language-sql">CREATE TABLE IF NOT EXISTS db_metadata (
+    key   TEXT PRIMARY KEY,
+    value TEXT
+);
+
+CREATE TABLE IF NOT EXISTS posts (
+    post_id         TEXT PRIMARY KEY,
+    subreddit       TEXT,
+    title           TEXT,
+    body            TEXT,
+    author          TEXT,
+    score           INTEGER,
+    url             TEXT,
+    created_utc     TEXT,
+    num_comments    INTEGER,
+    sentiment_score REAL DEFAULT 0.0,
+    sentiment_label TEXT DEFAULT 'neutral',
+    keywords        TEXT DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS comments (
+    comment_id      TEXT PRIMARY KEY,
+    post_id         TEXT NOT NULL REFERENCES posts(post_id),
+    parent_id       TEXT,
+    body            TEXT,
+    author          TEXT,
+    score           INTEGER,
+    depth           INTEGER,
+    created_utc     TEXT,
+    sentiment_score REAL DEFAULT 0.0,
+    sentiment_label TEXT DEFAULT 'neutral',
+    keywords        TEXT DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_comments_post ON comments(post_id);
+
+CREATE TABLE IF NOT EXISTS qa_pairs (
+    question_comment_id TEXT NOT NULL,
+    answer_comment_id   TEXT NOT NULL,
+    post_id             TEXT NOT NULL REFERENCES posts(post_id),
+    question            TEXT,
+    answer              TEXT,
+    score_signal        INTEGER DEFAULT 0,
+    match_type          TEXT DEFAULT 'unverified',
+    verification_status TEXT DEFAULT 'unverified_best_effort',
+    confidence_score    REAL DEFAULT 0.5,
+    PRIMARY KEY (question_comment_id, answer_comment_id)
+);
+CREATE INDEX IF NOT EXISTS idx_qa_post ON qa_pairs(post_id);
+</code></pre>
+    </div>
+
+    <!-- Tab 3: Q&A -->
+    <div id="tab-qa" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h4><code>src/processors/qa_detector.py</code> — Question classifier + 4-tier matcher</h4>
+          <p>Flat-comment aware: pairs any <code>?</code>-bearing comment to the highest-scored reply it can trust.</p>
+        </div>
+        <button class="copy-btn" data-copy="code-qa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+<pre class="hljs-wrap"><code id="code-qa" class="language-python">class QADetector:
+    THRESHOLD_DIRECT   = 0.15
+    THRESHOLD_SIBLING  = 0.25
+    THRESHOLD_FALLBACK = 0.35
+
+    @staticmethod
+    def is_question(comment_or_text):
+        if isinstance(comment_or_text, dict):
+            text = comment_or_text.get("body", "")
+        elif isinstance(comment_or_text, str):
+            text = comment_or_text
+        else:
+            text = str(comment_or_text) if comment_or_text else ""
+        if not is_valid_comment_text(text): return False
+        text = html.unescape(text).strip()
+        if "?" not in text:                   return False
+        words = text.split()
+        if len(words) > 60 or len(text) > 350: return False
+        if text.rstrip(' "\')}]').endswith("?"): return True
+        qmark_pos = text.rfind("?")
+        if (len(text) - (qmark_pos + 1)) <= 25: return True
+        return False
+
+    @staticmethod
+    def _relevance(q_text, a_text) -> float:
+        q_tokens = QADetector._get_meaningful_words(q_text)
+        a_tokens = QADetector._get_meaningful_words(a_text)
+        if not q_tokens or not a_tokens:
+            return 0.0
+        overlap = q_tokens & a_tokens
+        denom = len(q_tokens) + len(a_tokens) - len(overlap)
+        return len(overlap) / denom if denom else 0.0
+</code></pre>
+    </div>
+
+    <!-- Tab 4: NLP -->
+    <div id="tab-nlp" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h4><code>src/processors/nlp_enrichment.py</code> — VADER + keyword pipeline</h4>
+          <p>Sentiment thresholding with a tiny rule-based fallback if VADER isn't installed.</p>
+        </div>
+        <button class="copy-btn" data-copy="code-nlp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+<pre class="hljs-wrap"><code id="code-nlp" class="language-python">try:
+    from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+    vader_analyzer = SentimentIntensityAnalyzer()
+    VADER_AVAILABLE = True
+except ImportError:
+    vader_analyzer = None
+    VADER_AVAILABLE = False
+
+
+class NLPEnricher:
+    @staticmethod
+    def analyze_sentiment(text):
+        if not text:
+            return 0.0, "neutral"
+        clean = html.unescape(str(text)).strip()
+
+        if VADER_AVAILABLE and vader_analyzer:
+            scores = vader_analyzer.polarity_scores(clean)
+            compound = round(scores["compound"], 4)
+        else:
+            tokens = re.findall(r"\w+", clean.lower())
+            p = sum(1 for t in tokens if t in POSITIVE_WORDS)
+            n = sum(1 for t in tokens if t in NEGATIVE_WORDS)
+            total = p + n
+            compound = 0.0 if total == 0 else round((p - n) / total, 4)
+
+        if   compound >=  0.05: label = "positive"
+        elif compound <= -0.05: label = "negative"
+        else:                   label = "neutral"
+        return compound, label
+
+    @staticmethod
+    def extract_keywords(text, title_protected=False):
+        tokens = re.findall(r"[A-Za-z][A-Za-z0-9'\-]{2,}", html.unescape(text or ""))
+        if title_protected:
+            normalized = [t for t in tokens if t.istitle() or t.isupper()]
+        else:
+            normalized = [t.lower() for t in tokens if t.lower() not in ENGLISH_STOPWORDS]
+        return [w for w, _ in Counter(normalized).most_common(8)]
+</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== -->
+<!-- SECTION 4 — TEAM / ACKNOWLEDGEMENTS + FOOTER               -->
+<!-- ========================================================== -->
+<section id="team" class="section section-team">
+  <header class="section-head reveal">
+    <div class="section-kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Acknowledgements
+    </div>
+    <h2 class="section-title">Guided by the IIT Guwahati Broadcast Analytics Group</h2>
+    <p class="section-lede">
+      All three supervisors below shaped the scope, data model, and validation heuristics of this
+      work — from ETL hygiene to the final Q&amp;A confidence ladder.
+    </p>
+  </header>
+
+  <div class="team-grid reveal">
+    <article class="person person-faculty">
+      <span class="role-badge badge-faculty">Faculty Advisor</span>
+      <div class="person-avatar avatar-teal">PG</div>
+      <h3>Prof. Prithwijit Guha</h3>
+      <p class="person-role">Professor, Dept. of Electronics &amp; Electrical Engineering<br/>IIT Guwahati</p>
+      <p class="person-note">
+        Defined the three-stage ETL boundary, insisted on a clean separation of raw vs. processed
+        tables, and designed the downstream multimodal analytics framing.
+      </p>
+    </article>
+
+    <article class="person">
+      <span class="role-badge badge-mentor">Mentor</span>
+      <div class="person-avatar avatar-saffron">SV</div>
+      <h3>Shlok Verman</h3>
+      <p class="person-role">Assigned Mentor · Pipeline Architecture</p>
+      <p class="person-note">
+        Guided the Apify → SQLite ingestion contract, normalization rules for Reddit <code>t3_</code>
+        / <code>t1_</code> identifiers, and residential-proxy operational hardening.
+      </p>
+    </article>
+
+    <article class="person">
+      <span class="role-badge badge-mentor">Mentor</span>
+      <div class="person-avatar avatar-amber">AK</div>
+      <h3>Amaan Irfan Khan</h3>
+      <p class="person-role">Mentor · NLP &amp; Evaluation</p>
+      <p class="person-note">
+        Shaped the VADER thresholding policy, the 4-tier Q&amp;A confidence ladder, and the
+        case-normalization logic that keeps entity counts honest across title / comment splits.
+      </p>
+    </article>
+
+    <article class="person person-intern">
+      <span class="role-badge badge-intern">Intern</span>
+      <div class="person-avatar avatar-cream">KH</div>
+      <h3>Kongkonpriya Hazarika</h3>
+      <p class="person-role">Summer Intern · Implementation</p>
+      <p class="person-note">
+        Built the end-to-end pipeline: Apify actor client, SQLite warehouse, Q&amp;A engine, VADER
+        enrichment, summary analytics, visualizations, and exporters.
+      </p>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">RC<span>A</span></div>
+      <div>
+        <p class="footer-title">Reddit Content Acquisition &amp; NLP Enrichment</p>
+        <p class="footer-sub">IIT Guwahati · Summer Internship Project · 2026</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/kphazarika176/Reddit_Data_Acquisition.git" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.04.78 2.11v3.13c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        Repository
+      </a>
+      <a href="https://www.youtube.com/watch?v=327Xve2Attg" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2s-.2-1.6-.9-2.3c-.9-.9-1.8-.9-2.3-1C17.1 2.6 12 2.6 12 2.6s-5.1 0-8.3.3c-.5.1-1.4.1-2.3 1C.7 4.6.5 6.2.5 6.2S.3 8.1.3 10v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 8.1.3 8.1.3s5.1 0 8.3-.3c.5-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.6 14V6l6.4 4-6.4 4z"/></svg>
+        Demo Video
+      </a>
+    </div>
+    <p class="footer-copy">© 2026 Kongkonpriya Hazarika. Built for the Dept. of EEE, IIT Guwahati.</p>
+  </div>
+</footer>
+
+<!-- CDN scripts (defer) -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+<script src="script.js" defer></script>
+</body>
+</html>
